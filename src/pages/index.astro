@@ -1,0 +1,859 @@
+
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import FeaturedProjects from "../components/sections/FeaturedProjects.astro";
+import HeroCardSlider from "../components/sections/HeroCardSlider.astro";
+
+const services = [
+  {
+    number: "01",
+    title: "Custom Development",
+    description:
+      "Purpose-built software and digital solutions shaped around specific user and business requirements.",
+    accent: "cyan"
+  },
+  {
+    number: "02",
+    title: "Digital Product Development",
+    description:
+      "Proprietary digital products designed to solve practical problems and deliver useful experiences.",
+    accent: "cobalt"
+  },
+  {
+    number: "03",
+    title: "Software Subscriptions",
+    description:
+      "Subscription-based access to digital tools and products as our product ecosystem develops.",
+    accent: "coral"
+  },
+  {
+    number: "04",
+    title: "Business & Enterprise Licensing",
+    description:
+      "Licensing opportunities for organizations that need digital products for their operations.",
+    accent: "cyan"
+  }
+];
+
+const serviceImages = {
+  "01": "/images/services/service-custom-software-engineering.webp",
+  "02": "/images/services/service-proprietary-digital-products.webp",
+  "03": "/images/services/service-ui-ux-product-strategy.webp"
+};
+
+const principles = [
+  {
+    title: "Understand the need",
+    description: "Start with the people, problem and purpose behind every product."
+  },
+  {
+    title: "Build with intention",
+    description: "Focus on useful functionality, thoughtful design and dependable foundations."
+  },
+  {
+    title: "Improve continuously",
+    description: "Use customer feedback and real-world learning to guide improvements."
+  }
+];
+---
+
+<SiteLayout
+  title="Sechurplets Studio | Set Your Plates. Shape What's Next."
+  description="Sechurplets Studio develops digital products and software solutions for individuals and businesses."
+>
+  <main>
+    <!-- HERO CARD SLIDER -->
+    <HeroCardSlider />
+    <!-- INTRODUCTION -->
+    <section id="about" class="intro-section section-padding">
+      <div class="container-site intro-grid">
+        <div>
+          <span class="section-eyebrow">WHO WE ARE</span>
+          <h2>
+            Technology should make
+            <span class="text-gradient-brand">things better.</span>
+          </h2>
+        </div>
+
+        <div class="intro-copy">
+          <img
+            class="section-image about-image"
+            src="/images/about/company-introduction-digital-studio.webp"
+            alt="Sechurplets Studio digital product development"
+            loading="lazy"
+            decoding="async"
+          />
+          <p>
+            Sechurplets Studio is a digital product development
+            studio focused on creating useful digital experiences
+            for individuals and businesses.
+          </p>
+
+          <p>
+            We bring product thinking, software development and
+            customer feedback together to shape solutions with
+            practical value.
+          </p>
+
+          <a href="#approach" class="text-link">
+            Learn about our approach <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINEMATIC PROJECT SHOWCASE -->
+    <FeaturedProjects />
+
+    <!-- CONCEPTUAL PRODUCT SHOWCASE -->
+    <section class="concept-section section-padding">
+      <div class="container-site concept-grid">
+        <div class="concept-copy">
+          <span class="section-eyebrow">DESIGNING WHAT IS POSSIBLE</span>
+          <h2>
+            Ideas shaped into
+            <span class="text-gradient-brand">digital experiences.</span>
+          </h2>
+          <p>
+            This visual represents a conceptual product direction.
+            It is not presented as a published client project.
+          </p>
+        </div>
+
+        <img
+          class="section-image concept-image"
+          src="/images/portfolio/portfolio-conceptual-showcase.webp"
+          alt="Conceptual digital product showcase"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services-section section-padding">
+      <div class="container-site">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">WHAT WE DO</span>
+            <h2>Building useful digital solutions.</h2>
+          </div>
+
+          <p>
+            Different ways to turn ideas, needs and opportunities
+            into digital products and services.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          {services.map((service) => (
+            <article class={`service-card accent-${service.accent}`}>
+              <span class="service-number">{service.number}</span>
+              <div class="service-accent"></div>
+              {serviceImages[service.number] && (
+                <img
+                  class="service-image"
+                  src={serviceImages[service.number]}
+                  alt={`${service.title} service`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <a href="#contact" aria-label={`Ask about ${service.title}`}>
+                Discuss this service <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="products-section section-padding">
+      <div class="container-site products-grid">
+        <div class="products-copy">
+          <span class="section-eyebrow">OUR PRODUCT DIRECTION</span>
+          <h2>
+            Digital products made
+            <span class="text-gradient-brand">to be useful.</span>
+          </h2>
+
+          <p>
+            We aim to create and improve digital products that
+            respond to practical needs, with usability and
+            customer experience at the center.
+          </p>
+
+          <a href="#contact" class="button-primary">
+            Discuss a product idea <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="product-feature-list">
+          <img
+            class="section-image products-image"
+            src="/images/services/service-proprietary-digital-products.webp"
+            alt="Proprietary digital product experiences"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="product-feature">
+            <span class="feature-symbol">01</span>
+            <div>
+              <h3>Practical digital tools</h3>
+              <p>Tools designed around specific tasks and workflows.</p>
+            </div>
+          </div>
+
+          <div class="product-feature">
+            <span class="feature-symbol">02</span>
+            <div>
+              <h3>Interactive experiences</h3>
+              <p>Digital experiences that make information more useful and engaging.</p>
+            </div>
+          </div>
+
+          <div class="product-feature">
+            <span class="feature-symbol">03</span>
+            <div>
+              <h3>Products that evolve</h3>
+              <p>Ongoing improvements informed by customer feedback and learning.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section id="approach" class="approach-section section-padding">
+      <div class="container-site">
+        <div class="section-heading approach-heading">
+          <div>
+            <span class="section-eyebrow">HOW WE THINK</span>
+            <h2>Purpose first. Progress always.</h2>
+          </div>
+
+          <p>
+            Our approach keeps the people using our products
+            connected to the way those products are developed.
+          </p>
+        </div>
+
+        <img
+          class="section-image process-image"
+          src="/images/process/process-development-methodology.webp"
+          alt="Sechurplets Studio development methodology"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <div class="principles-grid">
+          {principles.map((principle, index) => (
+            <article class="principle-card">
+              <span class="principle-number">0{index + 1}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT INTRODUCTION -->
+    <section id="contact" class="contact-section section-padding">
+      <div class="container-site contact-inner">
+        <img
+          class="section-image contact-image"
+          src="/images/home/contact-collaboration-cta.webp"
+          alt="Collaborative digital product development"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="section-eyebrow">LET''S MOVE FORWARD</span>
+        <h2>
+          Have an idea worth
+          <span class="text-gradient-brand">building?</span>
+        </h2>
+        <p>
+          Whether it's a digital product concept or a software
+          requirement, let's explore what can be created.
+        </p>
+        <p class="contact-note">
+          Our verified contact channel and inquiry process will
+          be added here before the website launches.
+        </p>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  /* HERO */
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    background: #0A1628;
+    color: #fff;
+  }
+
+  .hero-content {
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 50px;
+    padding-block: 100px 80px;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow,
+  .section-eyebrow {
+    display: inline-block;
+    color: #0284C7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+    line-height: 1.5;
+  }
+
+  .eyebrow {
+    color: #22D3EE;
+  }
+
+  .hero-copy h1 {
+    max-width: 760px;
+    margin: 24px 0;
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 1.07;
+  }
+
+  .hero-description {
+    max-width: 590px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: Inter, sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .button-primary,
+  .button-secondary {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 23px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 180ms ease;
+  }
+
+  .button-primary {
+    background: #22D3EE;
+    color: #0A1628;
+  }
+
+  .button-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .button-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+  }
+
+  .button-secondary:hover {
+    border-color: #22D3EE;
+    color: #22D3EE;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 420px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 20px 45px rgba(34, 211, 238, 0.12));
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  /* INTRODUCTION */
+  .intro-section {
+    background: #fff;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: start;
+  }
+
+  .intro-grid h2,
+  .section-heading h2,
+  .products-copy h2,
+  .contact-inner h2 {
+    margin: 18px 0 0;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.15;
+  }
+
+  .intro-copy p,
+  .section-heading > p,
+  .products-copy > p,
+  .contact-inner > p {
+    color: #6C737E;
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .intro-copy p:first-child {
+    margin-top: 0;
+  }
+
+  .text-link {
+    display: inline-flex;
+    gap: 12px;
+    margin-top: 14px;
+    color: #0284C7;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  /* SERVICES */
+  .services-section {
+    background: #F7F9FC;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 48px;
+  }
+
+  .section-heading h2 {
+    max-width: 650px;
+  }
+
+  .section-heading > p {
+    max-width: 390px;
+    margin: 0 0 5px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .service-card {
+    position: relative;
+    display: flex;
+    min-height: 290px;
+    flex-direction: column;
+    padding: 27px 24px;
+    border: 1px solid #E9EDF3;
+    border-radius: 18px;
+    background: #fff;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(10, 22, 40, 0.08);
+  }
+
+  .service-number {
+    color: #A2AAB5;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .service-accent {
+    width: 42px;
+    height: 4px;
+    margin-top: 28px;
+    border-radius: 10px;
+    background: #22D3EE;
+  }
+
+  .accent-cobalt .service-accent {
+    background: #0284C7;
+  }
+
+  .accent-coral .service-accent {
+    background: #FF6B6B;
+  }
+
+  .service-card h3 {
+    margin: 23px 0 10px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .service-card p {
+    margin: 0 0 24px;
+    color: #6C737E;
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .service-card a {
+    display: inline-flex;
+    gap: 8px;
+    margin-top: auto;
+    color: #0284C7;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* PRODUCTS */
+  .products-section {
+    overflow: hidden;
+    background: #0A1628;
+    color: #fff;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+  }
+
+  .products-copy h2 {
+    max-width: 520px;
+  }
+
+  .products-copy > p {
+    max-width: 520px;
+    margin-block: 24px 32px;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .product-feature-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-feature {
+    display: flex;
+    gap: 22px;
+    padding-block: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  }
+
+  .product-feature:first-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+  }
+
+  .feature-symbol {
+    color: #22D3EE;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .product-feature h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .product-feature p {
+    margin: 9px 0 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* APPROACH */
+  .approach-section {
+    background: #fff;
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .principle-card {
+    padding: 30px;
+    border: 1px solid #E9EDF3;
+    border-radius: 18px;
+  }
+
+  .principle-number {
+    color: #0284C7;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .principle-card h3 {
+    margin: 24px 0 10px;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .principle-card p {
+    margin: 0;
+    color: #6C737E;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: #F7F9FC;
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 780px;
+  }
+
+  .contact-inner h2 {
+    margin-inline: auto;
+  }
+
+  .contact-inner > p {
+    max-width: 620px;
+    margin: 22px auto 0;
+  }
+
+  .contact-inner .contact-note {
+    margin-top: 28px;
+    color: #8A929E;
+    font-size: 12px;
+  }
+
+  /* IMAGE INTEGRATION */
+  .section-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  .about-image {
+    margin: 26px 0;
+    aspect-ratio: 16 / 10;
+    box-shadow: 0 18px 45px rgba(10, 22, 40, 0.10);
+  }
+
+  .service-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-top: 22px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .products-image {
+    margin-bottom: 24px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .concept-section {
+    overflow: hidden;
+    background: #0E1B2E;
+    color: #FFFFFF;
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .concept-copy h2 {
+    margin: 18px 0;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.15;
+  }
+
+  .concept-copy p {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .concept-image {
+    aspect-ratio: 16 / 10;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.3);
+  }
+
+  .process-image {
+    margin-bottom: 38px;
+    aspect-ratio: 21 / 9;
+  }
+
+  .contact-image {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    aspect-ratio: 16 / 7;
+    box-shadow: 0 18px 45px rgba(10, 22, 40, 0.09);
+  }
+
+  @media (max-width: 700px) {
+    .concept-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .concept-copy h2 {
+      font-size: 37px;
+      letter-spacing: -1.5px;
+    }
+
+    .process-image,
+    .contact-image {
+      aspect-ratio: 16 / 10;
+    }
+
+    .about-image {
+      margin: 22px 0;
+    }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1000px) {
+    .hero-content {
+      grid-template-columns: 1fr 0.7fr;
+      gap: 20px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(46px, 6vw, 64px);
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .intro-grid,
+    .products-grid {
+      gap: 45px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .hero-content {
+      min-height: auto;
+      grid-template-columns: 1fr;
+      padding-block: 85px 50px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(43px, 12vw, 62px);
+      letter-spacing: -2.5px;
+    }
+
+    .hero-description {
+      font-size: 15px;
+    }
+
+    .hero-visual {
+      min-height: auto;
+      margin-top: 10px;
+    }
+
+    .hero-image {
+      max-height: 340px;
+    }
+
+    .hero-bottom {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .intro-grid,
+    .products-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .services-grid,
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      min-height: 250px;
+    }
+
+    .products-copy h2,
+    .intro-grid h2,
+    .section-heading h2,
+    .contact-inner h2 {
+      font-size: 37px;
+      letter-spacing: -1.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card,
+    .button-primary,
+    .button-secondary {
+      transition: none;
+    }
+  }
+</style>

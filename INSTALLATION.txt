@@ -1,0 +1,54 @@
+SECHURPLETS STUDIO — CINEMATIC LOGO INTRO INTEGRATION
+
+Included files:
+1. public/brand-intro.html
+   The user's original cinematic animation, adapted to fill the browser viewport.
+   The original Canvas animation code and timing are preserved. The replay/control
+   bar is hidden, and the animation notifies the parent website when it finishes.
+
+2. src/components/layout/LogoIntro.astro
+   An Astro overlay that displays the animation above the website. It plays once
+   per browser tab session, then fades away to reveal the page.
+
+INSTALLATION
+
+A. Copy public/brand-intro.html into:
+   D:\VS Code Projects\Sechurplets_Studio_Website\public\brand-intro.html
+
+B. Copy LogoIntro.astro into:
+   D:\VS Code Projects\Sechurplets_Studio_Website\src\components\layout\LogoIntro.astro
+
+C. Open:
+   src/layouts/SiteLayout.astro
+
+D. Add this import to the frontmatter alongside the existing imports:
+   import LogoIntro from '../components/layout/LogoIntro.astro';
+
+E. Add <LogoIntro /> immediately inside <body>, BEFORE <SiteHeader />.
+   Example structure:
+
+   <body>
+     <LogoIntro />
+     <SiteHeader />
+     <slot />
+     <SiteFooter />
+   </body>
+
+   Keep your existing header, slot, footer, and other layout code. Do not replace
+   the entire SiteLayout.astro file just to add this component.
+
+F. Save all files and run:
+   npm run dev
+
+EXPECTED BEHAVIOR
+- The animation covers the full browser viewport.
+- The animation runs for about 12.5 seconds, then fades away.
+- The homepage appears underneath.
+- It plays once per browser tab session. Closing the tab/browser session and
+  opening the site again allows it to play again.
+- Users who prefer reduced motion see the final logo briefly, then the intro
+  closes without playing the full animation.
+
+NOTE
+The animation HTML loads the Grenze Gotisch font from Google Fonts, as in the
+original source. The original ribbon geometry and animation code are retained.

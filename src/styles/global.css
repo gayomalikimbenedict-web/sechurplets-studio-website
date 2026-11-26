@@ -1,0 +1,169 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   SECHURPLETS STUDIO — BRAND DESIGN SYSTEM
+   ========================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Official brand colors */
+  --brand-navy: #0A1628;
+  --brand-cyan: #22D3EE;
+  --brand-cobalt: #0284C7;
+  --brand-coral: #FF6B6B;
+
+  /* Supporting colors */
+  --cloud-white: #F7F9FC;
+  --pure-white: #FFFFFF;
+  --cool-gray: #6C737E;
+  --deep-slate: #0E1B2E;
+
+  /* Interface colors */
+  --text-primary: var(--brand-navy);
+  --text-secondary: var(--cool-gray);
+  --surface-primary: var(--pure-white);
+  --surface-secondary: var(--cloud-white);
+
+  /* Layout */
+  --container-width: 1200px;
+  --section-spacing: 96px;
+  --header-height: 80px;
+}
+
+/* Expose brand tokens to Tailwind utilities */
+@theme {
+  --color-midnight-navy: #0A1628;
+  --color-electric-cyan: #22D3EE;
+  --color-deep-cobalt: #0284C7;
+  --color-sunset-coral: #FF6B6B;
+  --color-cloud-white: #F7F9FC;
+  --color-pure-white: #FFFFFF;
+  --color-cool-gray: #6C737E;
+  --color-deep-slate: #0E1B2E;
+
+  --font-manrope: "Manrope", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+/* =========================================
+   GLOBAL BASE STYLES
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  font-family: "Manrope", sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+::selection {
+  background: var(--brand-cyan);
+  color: var(--brand-navy);
+}
+
+/* =========================================
+   REUSABLE DESIGN UTILITIES
+   ========================================= */
+
+.container-site {
+  width: min(100% - 40px, var(--container-width));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: var(--section-spacing);
+}
+
+.text-gradient-brand {
+  background: linear-gradient(
+    110deg,
+    var(--brand-cyan),
+    var(--brand-cobalt)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.surface-dark {
+  background: var(--brand-navy);
+  color: var(--pure-white);
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+:focus-visible {
+  outline: 3px solid var(--brand-cobalt);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --section-spacing: 64px;
+    --header-height: 72px;
+  }
+
+  .container-site {
+    width: min(100% - 32px, var(--container-width));
+  }
+}

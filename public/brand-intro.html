@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sechurplets Studio — Cinematic Ident v11 (wordmark intro)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:100%;height:100vh;min-height:100vh;overflow:hidden;background:#011024;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;gap:0;font-family:system-ui,sans-serif;color:#9fb3c8}
+#wrap{width:100vw;height:100vh;aspect-ratio:auto;background:#011024}
+#wrap.sq{width:min(92vmin,720px);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block}
+.bar{display:none;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:14px}
+button{background:#0f2238;color:#e6f3ff;border:1px solid #22D3EE55;padding:8px 16px;border-radius:8px;font-size:14px;cursor:pointer}
+button:hover{border-color:#22D3EE}
+#t{font-variant-numeric:tabular-nums;min-width:56px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@900&display=swap" rel="stylesheet">
+</head><body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<div class="bar">
+  <button id="play">▶ Replay</button>
+  <label><input type="checkbox" id="loop"> Loop</label>
+  <button id="ar">Aspect: 16:9</button>
+  <span id="t">0.00s</span>
+</div>
+
+<script>
+/* ================= CONFIG ================= */
+const INTRO = 7.5;                // ident clock; the stable logo lands at INTRO+3.2 = 10.7s
+const DURATION = INTRO + 5;       // total ≈ 12.5s
+const WORD1 = 'SECHURPLETS', WORD2 = 'STUDIO';   // all caps, like the reference font
+const TXT = {cyan:'#00F2FE', coral:'#FD6560'};   // wordmark uses the exact logo colours
+// Wordmark font: heavy, angular, gothic-style capitals (closest Google Font to the reference). No glow on the text.
+// To use your exact font, load it with @font-face and put its name first in `family`.
+const FONT = {style:'normal', weight:900, family:'"Grenze Gotisch","Pirata One",Georgia,serif'};
+const HOLD = 1.7, SCATTER = 1.6;
+const MORPH = 3.5;                // remaining S's turn into the logo's ribbons (cyan S → upper+lower ribbons, coral S → middle ribbon)
+const SN0 = 4.38, TI = 4.66;      // quick mechanical snap toward centre: starts SN0, impact at TI
+const SP0 = 4.70, SP1 = 10.70;    // 6-second CCW spin: ramps up to supersonic, then slowly decays while growing into the stable logo
+const ACC = 0.2;                  // fraction of the spin spent accelerating (0.2 = first 1.2s)
+const SPINS = 16;                 // total counter-clockwise turns (peak ≈ 9 turns/second)
+const PCS = [{ids:['A','C'], piv:[598,581], side:'L', glow:'0,242,255'}, {ids:['B'], piv:[649,643], side:'R', glow:'255,107,107'}];                // remaining S's start turning into the logo's S shape (0.8s)  // scatter begins at 1.7s and lasts ~1.6s per letter
+const LOCK = 3.2;                 // moment the S locks in
+const SWEEP = [3.5, 4.5];         // specular sweep + lens flare
+// Colours measured from the approved logo image: cyan #00F2FE, cobalt #0075F7, coral #FD6560, background #011024.
+const COL = {cyan:'#00F2FE', cobalt:'#0075F7', coral:'#FD6560', bg:'#011024'};
+// Gradient stops sampled along each cyan ribbon of the logo (position 0→1 along the gradient axis)
+const GRAD = {
+  A:{axis:[250,450,1000,200], stops:[[0,'#00F2FE'],[.33,'#00F3FE'],[.397,'#01E8FD'],[.469,'#01D2FB'],[.541,'#01BFFA'],[.612,'#01AEF9'],[.684,'#01A0F8'],[.756,'#0192F8'],[.828,'#0186F8'],[.899,'#007DF8'],[.971,'#0076F7'],[1,'#0075F7']]},
+  C:{axis:[380,930,740,800],  stops:[[0,'#00F2FE'],[.19,'#00F2FD'],[.274,'#01E7FD'],[.36,'#01DAFB'],[.446,'#01CCFA'],[.533,'#01BEF9'],[.619,'#01B1F9'],[.705,'#01A4F8'],[.791,'#0198F8'],[.877,'#018CF9'],[.964,'#0082FA'],[1,'#0080FA']]}
+};
+// t:[start,end] travel time | P0: start offset | Pc: arc control point | rot: start roll (rad)
+const RIB = {
+  A:{t:[0.00,2.70], P0:[1100,-700], Pc:[-150,-800], rot:-0.9, dock:[80,-48], dr:-.05, glow:'0,242,255'},
+  C:{t:[0.25,2.95], P0:[-1200,700], Pc:[-300,900],  rot: 0.8, dock:[-80,54], dr:.05, glow:'0,200,255'},
+  B:{t:[0.50,3.20], P0:[900,900],   Pc:[1300,200],  rot: 1.2, dock:[55,75], dr:.06, glow:'255,107,107'}
+};
+// Mechanical snap: ribbon glides to a 'dock' pose, lines up briefly, then slams home (hard ease-in) and recoils.
+const SNAP = {align:.34, slam:.12, recoil:9};   // seconds before impact, seconds of slam, recoil amplitude (logo units)
+const CONTACT = {A:[520,450], C:[470,900], B:[700,600]};   // where sparks/rings fire on impact
+/* ========================================== */
+
+/* Official ribbon geometry, traced from approved logo (1254×1254) */
+const D = {
+ A:'M1013,212 C960,178 880,145 780,145 C690,145 620,175 560,205 L360,300 C290,338 252,385 252,433 C252,500 320,550 400,590 C450,615 495,628 535,638 C470,600 355,535 353,480 C352,440 385,408 425,388 L700,255 C780,215 850,197 905,197 C950,197 985,205 1013,212 Z',
+ B:'M891,521 C896,470 905,420 892,365 C880,315 845,268 790,268 C750,268 720,282 690,296 L500,392 C440,424 400,452 400,482 C400,515 440,545 500,583 L660,682 C730,727 778,770 778,822 C778,880 700,935 552,1018 C640,985 740,950 810,900 C870,855 898,810 898,765 C898,710 860,665 800,618 C740,572 640,520 565,466 L740,380 C780,360 800,358 820,360 C860,365 888,420 891,521 Z',
+ C:'M183,1016 C260,965 330,925 400,888 L690,740 C730,768 748,798 746,825 C742,880 650,925 540,955 C450,980 360,992 300,1000 Z'
+};
+const P = {}; for (const k in D) P[k] = new Path2D(D[k]);
+const ALL = new Path2D(); for (const k in D) ALL.addPath(P[k]);
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const clamp = x => Math.min(1, Math.max(0, x));
+const prog = (t,[a,b]) => clamp((t-a)/(b-a));
+const easeOutQ = x => 1 - Math.pow(1-x, 4);          // fast start, long ease-out
+const easeOut = x => 1 - Math.pow(1-x, 3);
+const easeIO = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+
+// seeded dust + fog so every playback is identical
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+const dust = Array.from({length:150}, () => ({x:rnd(), y:rnd(), z:.15+rnd()*.85, s:.6+rnd()*1.6, v:.2+rnd()}));
+const fog = Array.from({length:6}, (_,i) => ({x:rnd(), y:rnd(), r:.35+rnd()*.35, ph:rnd()*6.28, warm:i===4}));
+
+const SC = Array.from({length:18}, () => ({a:rnd()*6.283, d:.12+rnd()*.3, r:(rnd()-.5)*2.4, dl:rnd()}));
+let W, H, dpr;
+function resize(){
+  dpr = Math.min(devicePixelRatio||1, 2);
+  W = cv.width = Math.round(cv.clientWidth*dpr); H = cv.height = Math.round(cv.clientHeight*dpr);
+}
+
+// ribbon pose at time tt (final pose: offset 0, rotation 0, scale 1)
+function pose(id, tt){
+  const r = RIB[id], t0 = r.t[0], t1 = r.t[1], ta = t1-SNAP.align, ts = t1-SNAP.slam;
+  const p = prog(tt, r.t), e = easeOutQ(prog(tt,[t0,ta])), u = 1-e;
+  const dk = 1 - .06*prog(tt,[ta,ts]);                  // slow creep while lining up
+  const dx = r.dock[0]*dk, dy = r.dock[1]*dk;
+  let ox = u*u*r.P0[0] + 2*u*e*r.Pc[0] + e*e*dx, oy = u*u*r.P0[1] + 2*u*e*r.Pc[1] + e*e*dy;
+  let rot = r.rot*u + r.dr*e*dk;
+  if (tt > ts){ const es = Math.pow(prog(tt,[ts,t1]),3); ox = dx*(1-es); oy = dy*(1-es); rot = r.dr*dk*(1-es); }   // hard ease-in slam
+  if (tt > t1 && tt < t1+.5){                            // damped recoil along the approach axis
+    const m = Math.hypot(r.dock[0],r.dock[1]), tau = tt-t1, rec = SNAP.recoil*Math.exp(-tau*16)*Math.sin(tau*70);
+    ox += r.dock[0]/m*rec; oy += r.dock[1]/m*rec;
+  }
+  return {p, u, ox, oy, rot, sc: 1 - 0.45*u};
+}
+function place(s){
+  ctx.translate(627+s.ox, 627+s.oy); ctx.rotate(s.rot); ctx.scale(s.sc,s.sc); ctx.translate(-627,-627);
+}
+function fillFor(id){
+  if (id==='B') return COL.coral;
+  const G = GRAD[id], g = ctx.createLinearGradient(...G.axis);
+  for (const [o,c] of G.stops) g.addColorStop(o,c);
+  return g;
+}
+
+// angular speed: smoothstep ramp-up over ACC, then (1-q)^3 decay to zero; integral normalised to 1
+function spinFrac(p){
+  const tot = ACC/2 + (1-ACC)/4, x = Math.min(p,ACC)/ACC;
+  let a = ACC*(x*x*x - x*x*x*x/2);
+  if (p > ACC){ const q = (p-ACC)/(1-ACC); a += (1-ACC)*(1-Math.pow(1-q,4))/4; }
+  return a/tot;
+}
+const spinRaw = TT => -6.2832*SPINS*spinFrac(prog(TT,[SP0,SP1]));
+function sPos(){
+  const fs = W*.078, gap = fs*.38, ls = fs*.07; let cx = 0; const xs = [];
+  ctx.font = `${FONT.style} ${FONT.weight} ${fs}px ${FONT.family}`;
+  [...WORD1].forEach((ch,i) => { const w = ctx.measureText(ch).width; if (i===0) xs.push(cx+w/2); cx += w+ls; }); cx += gap;
+  [...WORD2].forEach((ch,i) => { const w = ctx.measureText(ch).width; if (i===0) xs.push(cx+w/2); cx += w+ls; });
+  const x0 = (W-(cx-ls))/2; return {fs, xL:x0+xs[0], xR:x0+xs[1], y:H/2+fs*.35-fs*.36};
+}
+function render(T){
+  const t = Math.max(0, T - INTRO);   // ident-relative time
+  const done = T >= DURATION;
+  const atm = 1 - easeIO(prog(T,[SP1-.5, DURATION-.3]));          // vignette/fog/dust fade out → final frame = logo on flat #011024
+  ctx.setTransform(1,0,0,1,0,0);
+  // background + vignette
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  ctx.fillStyle = COL.bg; ctx.fillRect(0,0,W,H);
+  let g = ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7);
+  g.addColorStop(0,`rgba(18,44,80,${.55*atm})`); g.addColorStop(1,`rgba(2,6,14,${.85*atm})`);
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+  // camera: glide alongside (close, panned, rolled) → smooth pull-back to 1:1
+  const ce = 1;
+  const zoom = 1 + 1.3*(1-ce), pan = -0.1*W*(1-ce), roll = 0.05*(1-ce);
+  const fogK = (1 - 0.7*prog(t,[3.6,5]))*atm;
+
+  // volumetric fog (parallax with camera)
+  for (const f of fog){
+    const x = W*(f.x + .03*Math.sin(T*.5+f.ph)) + pan*.4, y = H*(f.y + .03*Math.cos(T*.4+f.ph));
+    const r = f.r*Math.max(W,H)*(1+.25*(zoom-1));
+    const rg = ctx.createRadialGradient(x,y,0,x,y,r);
+    rg.addColorStop(0, f.warm ? `rgba(255,107,107,${.05*fogK})` : `rgba(40,140,190,${.11*fogK})`);
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0,0,W,H);
+  }
+
+  // layered parallax dust, streaking while the camera is fast
+  const sf = clamp(Math.abs(spinRaw(T)-spinRaw(T-.02))/(.02*6.2832*SPINS/((ACC/2+(1-ACC)/4)*(SP1-SP0))));
+  ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  for (const d of dust){
+    let x = ((d.x + T*.012*d.v)%1)*W, y = ((d.y + T*.006*d.v)%1)*H;
+    x = (x-W/2)*(1+(zoom-1)*d.z*.7)+W/2 + pan*d.z; y = (y-H/2)*(1+(zoom-1)*d.z*.7)+H/2;
+    const len = 110*sf*d.z*dpr;
+    ctx.strokeStyle = `rgba(150,220,255,${(.12+.5*d.z)*atm*(.5+.5*fogK)})`;
+    ctx.lineWidth = d.s*d.z*dpr*1.4;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-len,y+len*.25); ctx.stroke();
+  }
+
+  // ---- wordmark: "Sechurplets Studio" → letters scatter → both S's remain → S's converge into the ident ----
+  if (T < MORPH + 1) {
+    ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation = 'source-over'; ctx.lineCap='butt';
+    const fs = W*.078;
+    ctx.font = `${FONT.style} ${FONT.weight} ${fs}px ${FONT.family}`; ctx.textBaseline = 'alphabetic';
+    const gap = fs*.38, ls = fs*.07, L = []; let cx = 0;
+    for (const [word,col,w] of [[WORD1,TXT.cyan,1],[WORD2,TXT.coral,2]]) {
+      [...word].forEach((ch,i) => { const wd = ctx.measureText(ch).width; L.push({ch,x:cx,w:wd,col,first:i===0}); cx += wd+ls; });
+      if (w===1) cx += gap;
+    }
+    const x0 = (W-(cx-ls))/2, by = H/2 + fs*.35; let k = 0;
+    L.forEach((l,i) => {
+      const pin = easeOut(clamp((T-.1-i*.045)/.8));
+      let x = x0+l.x+l.w/2, y = by + (1-pin)*fs*.25, rot = 0, sc = 1, al = pin, glow = 14, logoAl = 0, m = 0;
+      if (!l.first) {
+        const sc_ = SC[i], p = clamp((T - HOLD - (k++/16)*.35 - sc_.dl*.2)/SCATTER), e = p*p*(3-2*p);
+        x += Math.cos(sc_.a)*sc_.d*W*e; y += Math.sin(sc_.a)*sc_.d*W*e*.6 - e*24;
+        rot = sc_.r*e; sc = 1-.3*e; al = pin*(1-Math.pow(e,1.3)); glow = 14+10*e;
+      } else {
+        m = easeIO(prog(T,[MORPH,MORPH+.8]));                // font "S" hands over to the logo-ribbon piece
+        sc = 1+.1*m; glow = 14+24*Math.sin(Math.PI*m); al = pin*(1-m); logoAl = 0;
+      }
+      if (al <= .003 && logoAl <= .003) return;
+      ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(sc,sc);
+      ctx.fillStyle = l.col;
+      if (al > .003) { ctx.globalAlpha = al; ctx.fillText(l.ch, -l.w/2, 0); }
+      if (logoAl > .003) {                                   // the logo's own S silhouette, tinted to the word's color
+        const kk = fs*.9/873*(.8+.2*m);
+        ctx.translate(0,-fs*.36); ctx.scale(kk,kk); ctx.translate(-598,-581);
+        ctx.globalAlpha = logoAl; ctx.fill(ALL);
+      }
+      ctx.restore();
+    });
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0; ctx.shadowColor='transparent'; ctx.globalCompositeOperation='source-over';
+  }
+
+  // ---- camera transform for the logo ----
+  const S = Math.min(W,H)*(W>H?.74:.78)/1254;
+  ctx.setTransform(1,0,0,1,0,0);
+  let shx = 0, shy = 0;
+  { const tau = T-TI; if (tau>0 && tau<.35){ const a = Math.exp(-tau*14)*8*dpr; shx += a*Math.sin(tau*95); shy += a*.7*Math.cos(tau*83); } }
+  ctx.translate(W/2+pan+shx, H/2+shy); ctx.rotate(roll); ctx.scale(S*zoom,S*zoom); ctx.translate(-627,-627);
+  const base = ctx.getTransform();
+  const rim = 1 - easeIO(prog(T,[SP1-2.2,SP1]));               // glossy rim/bevel fades to the flat brand look
+
+  // ---- S pieces: morph in at the S positions → hard snap at centre → fast CCW spin that decays while growing into the final logo ----
+  if (T >= MORPH) {
+    const sp = sPos(), kk = sp.fs*.9/873, gf = 1 - easeIO(prog(T,[SP1-1.5,SP1]));   // glow follows the spin speed down to zero
+    const st = TT => {
+      const pa = easeIO(prog(TT,[MORPH,MORPH+.8])), p = prog(TT,[SP0,SP1]), g = easeIO(clamp((p-.15)/.85)), pre = kk*(.8+.2*pa);
+      return {pa, p, pre, th: p>=1 ? 0 : spinRaw(TT), sb: pre*(1-g)+S*g};
+    };
+    const draw = (TT, a, trail) => {
+      const b = st(TT), tau = TT-TI, flash = (!trail && tau>0) ? Math.exp(-tau*14) : 0;
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+      ctx.translate(W/2+shx, H/2+shy); ctx.rotate(b.th); ctx.scale(b.sb,b.sb); ctx.translate(-627,-627);
+      const en = Math.pow(prog(TT,[SN0,TI]),3);              // hard ease-in = mechanical snap
+      for (const pc of PCS){
+        const xs = pc.side==='L' ? sp.xL : sp.xR;
+        let dx = ((xs-W/2)/b.pre - (pc.piv[0]-627))*(1-en), dy = ((sp.y-H/2)/b.pre - (pc.piv[1]-627))*(1-en);
+        if (tau>0 && tau<.5) dx += (pc.side==='L'?-1:1)*12*dpr/b.sb*Math.exp(-tau*16)*Math.sin(tau*70);   // recoil
+        ctx.save(); ctx.translate(dx,dy); ctx.globalAlpha = a*b.pa;
+        for (const id of pc.ids){
+          ctx.fillStyle = fillFor(id);
+          if (!trail){ ctx.shadowColor = `rgba(${pc.glow},${.9*gf})`; ctx.shadowBlur = (6+30*(1-b.p)*b.pa+30*flash)*gf*dpr; }
+          ctx.fill(P[id]); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+          if (!trail){
+            ctx.save(); ctx.clip(P[id]);
+            if (rim>0){
+              ctx.lineWidth = 14; ctx.strokeStyle = `rgba(255,255,255,${.32*rim})`; ctx.stroke(P[id]);
+              ctx.lineWidth = 5; ctx.strokeStyle = `rgba(255,255,255,${.5*rim})`; ctx.stroke(P[id]);
+              const sh = ctx.createLinearGradient(0,150,0,1020);
+              sh.addColorStop(0,`rgba(255,255,255,${.22*rim})`); sh.addColorStop(.5,'rgba(255,255,255,0)'); sh.addColorStop(1,`rgba(0,0,40,${.22*rim})`);
+              ctx.fillStyle = sh; ctx.fillRect(0,0,1254,1254);
+            }
+            if (flash>.02){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=.9*flash; ctx.lineWidth=(6+10*flash)*dpr/b.sb; ctx.strokeStyle='#fff'; ctx.stroke(P[id]); }
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    };
+    if (T > SP0) for (let k=10;k>=1;k--){                     // spin motion trails, only while spinning fast
+      const v = clamp(Math.abs(spinRaw(T)-spinRaw(T-k*.01))/.35), al = .16*(1-k/11)*v*v*(3-2*v);
+      if (al > .002) draw(T-k*.01, al, true);
+    }
+    draw(T,1,false);
+    const tau = T-TI;                                          // impact burst at the centre
+    if (tau>=0 && tau<.4){
+      const q = tau/.4, R = sp.fs*(.5+3*easeOut(q));
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.translate(W/2+shx,H/2+shy); ctx.globalCompositeOperation='lighter';
+      ctx.strokeStyle = `rgba(150,240,255,${.7*(1-q)})`; ctx.lineWidth = (5*(1-q)+1)*dpr;
+      ctx.beginPath(); ctx.arc(0,0,R,0,6.283); ctx.stroke(); ctx.lineWidth = (3*(1-q)+1)*dpr;
+      for (let i=0;i<14;i++){
+        const a = i*.4488+.2, r0 = sp.fs*(.35+.9*easeOut(q)*(.6+(i%3)*.25)), r1 = r0+sp.fs*.3*(1-q);
+        ctx.strokeStyle = i%2 ? `rgba(255,255,255,${.9*(1-q)})` : `rgba(255,150,130,${.8*(1-q)})`;
+        ctx.beginPath(); ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0); ctx.lineTo(Math.cos(a)*r1,Math.sin(a)*r1); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  $('t').textContent = Math.min(T,DURATION).toFixed(2)+'s';
+}
+
+let raf, cur = 0;
+function play(){
+  cancelAnimationFrame(raf);
+  const start = performance.now();
+  (function loop(now){
+    cur = Math.min((now-start)/1000, DURATION); render(cur);
+    if (cur < DURATION) raf = requestAnimationFrame(loop);
+    else { window.dispatchEvent(new Event('logoRevealComplete')); parent.postMessage({type:'sechurplets-logo-intro-complete'}, '*'); if ($('loop').checked) setTimeout(play,1200); }
+  })(start);
+}
+$('play').onclick = play;
+$('ar').onclick = () => {
+  const sq = $('wrap').classList.toggle('sq'); $('ar').textContent = 'Aspect: ' + (sq?'1:1':'16:9');
+  resize(); render(cur);
+};
+addEventListener('resize', () => { resize(); render(cur); });
+resize();
+const go = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(DURATION); parent.postMessage({type:'sechurplets-logo-intro-complete'}, '*'); } else play(); };
+// wait (max 1.5s) for the wordmark font so letter spacing is measured correctly
+Promise.race([document.fonts ? document.fonts.load(`${FONT.style} ${FONT.weight} 40px "Grenze Gotisch"`) : 0, new Promise(r => setTimeout(r,1500))]).then(go, go);
+</script>
+</body></html>

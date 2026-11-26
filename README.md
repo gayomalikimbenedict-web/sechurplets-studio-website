@@ -1,14 +1,43 @@
-# Sechurplets Studio website
+# Astro Starter Kit: Minimal
 
-Static site (HTML/CSS/JS, no build step). Deploy the folder on Vercel with Framework "Other" and empty build settings.
+```sh
+npm create astro@latest -- --template minimal
+```
 
-- `index.html`, `store.html`, `demo.html`, `privacy.html`, `terms.html`, `refunds.html`, `404.html`
-- `products/` one page per template
-- `assets/` CSS, JS, logo and icons
-- `vercel.json` clean URLs and security headers; `sitemap.xml`, `robots.txt`
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-## Ordering (current)
-Online checkout is **paused**. Every "Order by email" button opens a prefilled email to sechurplets.studio@outlook.com, and product pages also offer WhatsApp. Prices and product facts come from "Sechurplets Studio: Product Listing Copy".
+## 🚀 Project Structure
 
-## Paused PayPal checkout
-`paused-checkout/` holds the finished backend (Python API, database layer, PayPal client, tests, checkout and receipt pages). It is excluded from deployment by `.vercelignore` and is not linked from the site. See `paused-checkout/README.md` before turning it on.
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
+
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
