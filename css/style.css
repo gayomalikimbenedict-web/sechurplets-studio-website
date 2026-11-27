@@ -194,14 +194,15 @@ button {
 .primary-navigation {
     display: flex;
     align-items: center;
-    gap: 34px;
+    gap: clamp(12px, 1.45vw, 21px);
     height: 100%;
 }
 
 .primary-navigation > a {
     color: rgba(255,255,255,.78);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
+    white-space: nowrap;
     transition: color .2s ease;
 }
 
@@ -210,7 +211,7 @@ button {
 }
 
 .primary-navigation .nav-cta {
-    padding: 12px 20px;
+    padding: 11px 15px;
     border: 1px solid rgba(34,211,238,.55);
     border-radius: 4px;
     color: var(--brand-cyan);
@@ -577,6 +578,12 @@ button {
     padding: 24px 20px 27px;
 }
 
+.service-card-content .eyebrow {
+    margin-bottom: 10px;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
 .service-card-content h3 {
     margin: 0 0 13px;
     font-size: 17px;
@@ -931,6 +938,18 @@ button {
 /* RESPONSIVE */
 
 @media (max-width: 1050px) {
+    .primary-navigation {
+        gap: 12px;
+    }
+
+    .primary-navigation > a {
+        font-size: 11px;
+    }
+
+    .primary-navigation .nav-cta {
+        padding-inline: 11px;
+    }
+
     .services-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1051,6 +1070,7 @@ button {
     .hero-preview-list {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
     }
 
     .hero-preview {
