@@ -1,10 +1,13 @@
-
-# Astro build output
-dist/
-.astro/
-
-# Dependencies
+﻿# Dependencies
 node_modules/
+
+# Static site build output
+dist/
+
+# Playwright generated artifacts
+playwright-report/
+test-results/
+playwright/.cache/
 
 # Logs
 npm-debug.log*
@@ -32,3 +35,4 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db

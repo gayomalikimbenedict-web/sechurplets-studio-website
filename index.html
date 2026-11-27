@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A1628">
+    <meta name="description" content="Sechurplets Studio develops thoughtful digital products and software solutions for individuals and businesses.">
+    <title>Sechurplets Studio | Digital Product Development</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body id="top">
+
+    <!-- CINEMATIC BRAND INTRO -->
+    <div class="logo-intro" id="sechurplets-logo-intro" aria-label="Sechurplets Studio logo animation">
+        <iframe
+            id="sechurplets-logo-intro-frame"
+            src="brand/brand-intro.html"
+            title="Sechurplets Studio logo animation"
+            loading="eager">
+        </iframe>
+        <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container-site header-inner">
+            <a href="#top" class="brand-lockup" aria-label="Sechurplets Studio home">
+                <span class="brand-name">Sechurplets</span>
+                <span class="brand-subtitle">STUDIO</span>
+            </a>
+
+            <button
+                class="mobile-menu-toggle"
+                id="mobile-menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="nav-cta">Let's talk <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SLIDER -->
+        <section class="hero-section" aria-label="Introduction">
+            <div class="hero-background"></div>
+            <div class="hero-content container-site">
+
+                <div class="hero-copy">
+                    <span class="eyebrow" id="hero-eyebrow">DIGITAL PRODUCTS & SOFTWARE SOLUTIONS</span>
+
+                    <h1 id="hero-title">
+                        Digital Products,<br>
+                        <span class="text-gradient-brand">Built With Intention.</span>
+                    </h1>
+
+                    <p id="hero-description">
+                        We turn meaningful ideas into thoughtful digital experiences,
+                        practical software, and useful products.
+                    </p>
+
+                    <a href="#services" class="button button-primary" id="hero-cta">
+                        Explore what we build <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="hero-slider-controls">
+                    <div class="hero-preview-list" id="hero-preview-list">
+                        <button class="hero-preview active" type="button" data-slide="0" aria-label="Show slide 1">
+                            <span class="preview-number">01</span>
+                            <span>Digital Products</span>
+                        </button>
+                        <button class="hero-preview" type="button" data-slide="1" aria-label="Show slide 2">
+                            <span class="preview-number">02</span>
+                            <span>People First</span>
+                        </button>
+                        <button class="hero-preview" type="button" data-slide="2" aria-label="Show slide 3">
+                            <span class="preview-number">03</span>
+                            <span>Custom Software</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-navigation">
+                        <span class="hero-counter"><strong id="hero-current">01</strong> / 05</span>
+                        <button type="button" id="hero-prev" aria-label="Previous slide">←</button>
+                        <button type="button" id="hero-next" aria-label="Next slide">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section section-padding" id="about">
+            <div class="container-site about-grid">
+                <div class="about-image image-frame">
+                    <img
+                        src="images/about/company-introduction-digital-studio.webp"
+                        alt="Sechurplets Studio digital development workspace"
+                        loading="lazy">
+                    <span class="image-index">01 / WHO WE ARE</span>
+                </div>
+
+                <div class="about-content">
+                    <span class="eyebrow">WHO WE ARE</span>
+                    <h2>Technology should <span class="text-gradient-brand">make things better.</span></h2>
+                    <p>
+                        Sechurplets Studio is a digital product and software development
+                        studio focused on building practical solutions with purpose.
+                    </p>
+                    <p>
+                        We believe technology should be useful, accessible, and designed
+                        around real needs. From digital experiences to software products,
+                        every project begins with understanding the problem.
+                    </p>
+                    <a href="#approach" class="text-link">Discover our approach <span>↗</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services-section section-padding surface-light" id="services">
+            <div class="container-site">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">WHAT WE DO</span>
+                        <h2>Solutions designed <span class="text-gradient-brand">to move ideas forward.</span></h2>
+                    </div>
+                    <p>
+                        We develop digital solutions that help individuals and
+                        organizations turn ideas into something useful.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-image">
+                            <img src="images/services/service-custom-software-engineering.webp"
+                                 alt="Custom software development" loading="lazy">
+                            <span class="service-number">01</span>
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Custom Development</h3>
+                            <p>Purpose-built software and digital solutions shaped around specific user and business requirements.</p>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-image">
+                            <img src="images/services/service-proprietary-digital-products.webp"
+                                 alt="Digital product development" loading="lazy">
+                            <span class="service-number">02</span>
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Digital Product Development</h3>
+                            <p>Proprietary digital products designed to address practical problems and everyday needs.</p>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-image">
+                            <img src="images/services/service-ui-ux-product-strategy.webp"
+                                 alt="Software product planning and strategy" loading="lazy">
+                            <span class="service-number">03</span>
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Software Subscriptions</h3>
+                            <p>Subscription access to useful digital tools and software products as our ecosystem develops.</p>
+                        </div>
+                    </article>
+
+                    <article class="service-card service-card-text">
+                        <div class="service-number-large">04</div>
+                        <div class="service-card-content">
+                            <span class="eyebrow">ORGANIZATIONS</span>
+                            <h3>Business & Enterprise Licensing</h3>
+                            <p>Licensing options designed for organizations seeking practical digital solutions for their operations.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="products-section section-padding" id="products">
+            <div class="container-site products-grid">
+                <div class="products-content">
+                    <span class="eyebrow">OUR PRODUCTS</span>
+                    <h2>Digital products <span class="text-gradient-brand">made to be useful.</span></h2>
+                    <p>
+                        We believe good software should solve real problems.
+                        Our product direction focuses on practical tools,
+                        thoughtful experiences, and continuous improvement.
+                    </p>
+                    <a href="#contact" class="button button-dark">Discuss a product idea <span>↗</span></a>
+                </div>
+
+                <div class="products-image image-frame">
+                    <img src="images/portfolio/portfolio-conceptual-showcase.webp"
+                         alt="Conceptual digital product showcase" loading="lazy">
+                    <span class="image-index">DIGITAL PRODUCT DIRECTION</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPTUAL SHOWCASE -->
+        <section class="showcase-section section-padding surface-dark">
+            <div class="container-site showcase-grid">
+                <div>
+                    <span class="eyebrow">A GLIMPSE INTO WHAT'S POSSIBLE</span>
+                    <h2>Ideas deserve <span class="text-gradient-brand">thoughtful execution.</span></h2>
+                </div>
+                <div class="showcase-copy">
+                    <p>
+                        Every meaningful product begins with a problem worth solving.
+                        This conceptual showcase represents our creative direction
+                        and approach to digital product experiences.
+                    </p>
+                    <span class="concept-label">CONCEPTUAL SHOWCASE — NOT A PUBLISHED CLIENT PROJECT</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS -->
+        <section class="portfolio-section section-padding" id="portfolio">
+            <div class="container-site">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">SELECTED WORK</span>
+                        <h2>Built with <span class="text-gradient-brand">purpose.</span></h2>
+                    </div>
+                    <p>
+                        A selection of digital experiences developed with
+                        attention to usability, presentation, and functionality.
+                    </p>
+                </div>
+
+                <div class="portfolio-track" id="portfolio-track">
+
+                    <article class="project-card">
+                        <a class="project-image" href="https://github.com/gayomalikimbenedict-web/sechurplets-highland-hotel"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View Sechurplets Highland Hotel source code">
+                            <img src="images/portfolio/featured/highland-hotel.webp"
+                                 alt="Sechurplets Highland Hotel website" loading="lazy">
+                            <span class="project-image-arrow">↗</span>
+                        </a>
+                        <div class="project-meta">
+                            <span>HOSPITALITY WEBSITE</span>
+                            <span>01 / 02</span>
+                        </div>
+                        <h3>Sechurplets Highland Hotel</h3>
+                        <p>
+                            A responsive hospitality website presenting a highland
+                            retreat through accommodation showcases, facilities,
+                            guest testimonials, photography, and contact information.
+                        </p>
+                        <div class="technology-list">
+                            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                        </div>
+                        <a class="text-link" href="https://github.com/gayomalikimbenedict-web/sechurplets-highland-hotel"
+                           target="_blank" rel="noopener noreferrer">View Source Code ↗</a>
+                    </article>
+
+                    <article class="project-card">
+                        <a class="project-image" href="https://github.com/gayomalikimbenedict-web/the-coffee-shop-project"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="View The Coffee Shop Project source code">
+                            <img src="images/portfolio/featured/coffee-shop.webp"
+                                 alt="The Coffee Shop Project website" loading="lazy">
+                            <span class="project-image-arrow">↗</span>
+                        </a>
+                        <div class="project-meta">
+                            <span>CAFÉ WEBSITE</span>
+                            <span>02 / 02</span>
+                        </div>
+                        <h3>The Coffee Shop Project</h3>
+                        <p>
+                            A responsive café website showcasing its brand, menu,
+                            coffee and food photography, customer testimonials,
+                            gallery, and contact section.
+                        </p>
+                        <div class="technology-list">
+                            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                        </div>
+                        <a class="text-link" href="https://github.com/gayomalikimbenedict-web/the-coffee-shop-project"
+                           target="_blank" rel="noopener noreferrer">View Source Code ↗</a>
+                    </article>
+
+                </div>
+
+                <div class="portfolio-controls">
+                    <div class="portfolio-progress"><span id="portfolio-progress"></span></div>
+                    <div class="portfolio-buttons">
+                        <button type="button" id="portfolio-prev" aria-label="Previous project">←</button>
+                        <button type="button" id="portfolio-next" aria-label="Next project">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APPROACH -->
+        <section class="approach-section section-padding surface-light" id="approach">
+            <div class="container-site">
+                <div class="approach-heading">
+                    <span class="eyebrow">HOW WE WORK</span>
+                    <h2>Purpose first. <span class="text-gradient-brand">Progress always.</span></h2>
+                    <p>Good solutions come from understanding, thoughtful execution, and the willingness to improve.</p>
+                </div>
+
+                <div class="approach-grid">
+                    <article class="approach-card">
+                        <span>01</span>
+                        <h3>Understand the need</h3>
+                        <p>We begin by understanding the problem, the people involved, and the outcome that matters.</p>
+                    </article>
+                    <article class="approach-card">
+                        <span>02</span>
+                        <h3>Build with intention</h3>
+                        <p>We shape solutions around usability, functionality, and a clear purpose.</p>
+                    </article>
+                    <article class="approach-card">
+                        <span>03</span>
+                        <h3>Improve continuously</h3>
+                        <p>We treat development as an ongoing process of learning, refinement, and progress.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact-section section-padding" id="contact">
+            <div class="container-site contact-grid">
+                <div class="contact-image image-frame">
+                    <img src="images/home/contact-collaboration-cta.webp"
+                         alt="Collaborative digital project development" loading="lazy">
+                </div>
+                <div class="contact-content">
+                    <span class="eyebrow">LET'S BUILD SOMETHING MEANINGFUL</span>
+                    <h2>Have an idea <span class="text-gradient-brand">worth building?</span></h2>
+                    <p>
+                        Every good project starts with a conversation.
+                        Tell us what you're thinking about and what you want to achieve.
+                    </p>
+                    <a href="mailto:sechurplets.studio@outlook.com" class="button button-primary">
+                        Start a conversation <span>↗</span>
+                    </a>
+                    <p class="contact-note">
+                        Please verify the studio's contact email before publishing this website.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container-site footer-main">
+            <div class="footer-brand">
+                <a href="#top" class="brand-lockup" aria-label="Sechurplets Studio home">
+                    <span class="brand-name">Sechurplets</span>
+                    <span class="brand-subtitle">STUDIO</span>
+                </a>
+                <p>Thoughtful digital products and software solutions for individuals and businesses.</p>
+            </div>
+
+            <div class="footer-column">
+                <h2>Explore</h2>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#products">Products</a>
+                <a href="#portfolio">Portfolio</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Connect</h2>
+                <a href="#contact">Contact</a>
+                <a href="#top">Back to top ↑</a>
+            </div>
+        </div>
+
+        <div class="container-site footer-bottom">
+            <p>© <span id="copyright-year"></span> Sechurplets Studio. All rights reserved.</p>
+            <p>Set your plates. Shape what's next.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
