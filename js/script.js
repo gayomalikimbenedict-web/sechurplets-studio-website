@@ -144,13 +144,6 @@ document.addEventListener("DOMContentLoaded", () => {
             description: "Useful tools and thoughtful digital products designed to make everyday work better.",
             cta: "Explore our products",
             href: "#products"
-        },
-        {
-            eyebrow: "OUR DEVELOPMENT APPROACH",
-            title: 'Thoughtful Building.<br><span class="text-gradient-brand">Continuous Progress.</span>',
-            description: "We build with intention, learn through execution, and continuously improve what we create.",
-            cta: "Discover our approach",
-            href: "#approach"
         }
     ];
 
