@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
     /* =========================================
@@ -7,7 +7,6 @@
 
     const intro = document.getElementById("sechurplets-logo-intro");
     const introFrame = document.getElementById("sechurplets-logo-intro-frame");
-    const skipIntro = document.getElementById("intro-skip");
     const introSessionKey = "sechurplets-logo-intro-played";
 
     function closeIntro() {
@@ -47,7 +46,6 @@
                 closeIntro();
             });
 
-            skipIntro?.addEventListener("click", closeIntro);
         }
     }
 

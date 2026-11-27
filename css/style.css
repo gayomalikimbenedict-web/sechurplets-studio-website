@@ -1,4 +1,4 @@
-﻿:root {
+:root {
     color-scheme: light;
     --brand-navy: #0A1628;
     --brand-cyan: #22D3EE;
@@ -146,28 +146,6 @@ button {
     height: 100%;
     border: 0;
     background: #011024;
-}
-
-.intro-skip {
-    position: absolute;
-    right: 28px;
-    bottom: 26px;
-    z-index: 2;
-    padding: 10px 16px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 30px;
-    background: rgba(10,22,40,.65);
-    color: rgba(255,255,255,.8);
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    backdrop-filter: blur(10px);
-    transition: background .2s ease, color .2s ease;
-}
-
-.intro-skip:hover {
-    background: var(--brand-cyan);
-    color: var(--brand-navy);
 }
 
 /* HEADER */
