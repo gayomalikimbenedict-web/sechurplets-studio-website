@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# Sechurplets Studio Website
 
-```sh
-npm create astro@latest -- --template minimal
+Static website for Sechurplets Studio, built with semantic HTML, CSS and vanilla JavaScript.
+
+## Development
+
+This project has no frontend build step. Serve the project root with a local static server, then open the local URL in a browser.
+
+Install the browser-test dependency:
+
+```powershell
+npm install
+npx playwright install chromium
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Run the Playwright checks:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```powershell
+npm test
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Structure
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `index.html` — website content and page structure
+- `css/style.css` — responsive visual system and layout
+- `js/script.js` — brand intro handoff, navigation and reveal interactions
+- `brand/` — existing fullscreen brand introduction
+- `images/generated/` — 29 optimized WebP derivatives of the supplied visual asset collection
+- `images/portfolio/` — existing Highland Hotel and Coffee Shop project images
+- `tests/` — Playwright regression checks
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Visual asset integrity
 
-## 🧞 Commands
+The supplied 29 JPEG originals are retained separately by the project owner. Website-ready WebP derivatives are named `01-...` through `29-...` in `images/generated/`. AI-generated portfolio illustrations are explicitly labelled as concepts and must not be represented as verified client work.
 
-All commands are run from the root of the project, from a terminal:
+## Before production
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Confirm the published contact email address.
+- Verify the existing brand intro animation completes correctly.
+- Verify Vercel deployment settings and production behavior.
+- Run the Playwright suite at desktop and mobile viewports.

@@ -1,107 +1,75 @@
-﻿const { test, expect } = require('@playwright/test');
+const { test, expect } = require('@playwright/test');
 
-test.describe('Sechurplets Studio Website', () => {
+test.describe('Sechurplets Studio website', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+  });
 
-    test.beforeEach(async ({ page }) => {
-        await page.goto('/');
-    });
+  test('homepage loads with the approved studio title and hero', async ({ page }) => {
+    await expect(page).toHaveTitle(/Sechurplets Studio/);
+    await expect(page.locator('#hero-title')).toContainText('Welcome to');
+    await expect(page.locator('#hero-title')).toContainText('Sechurplets Studio');
+    await expect(page.locator('.hero-scene')).toBeVisible();
+  });
 
-    test('homepage loads with correct title', async ({ page }) => {
-        await expect(page).toHaveTitle(/Sechurplets Studio/);
-        await expect(page.locator('body')).toBeVisible();
-    });
+  test('all primary website sections are present', async ({ page }) => {
+    for (const id of ['about', 'services', 'solutions', 'products', 'work', 'process', 'contact']) {
+      await expect(page.locator(`#${id}`)).toBeAttached();
+    }
+  });
 
-    test('all main sections are present', async ({ page }) => {
-        for (const selector of [
-            '#about', '#services', '#products',
-            '#portfolio', '#approach', '#contact'
-        ]) {
-            await expect(page.locator(selector)).toBeAttached();
-        }
-    });
+  test('all 29 replacement assets are integrated', async ({ page }) => {
+    const assets = await page.locator('img[src*="images/generated/"]').count();
+    expect(assets).toBe(29);
+    const images = page.locator('img[src*="images/generated/"]');
+    for (let i = 0; i < await images.count(); i++) {
+      const image = images.nth(i);
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0), {
+        message: `Generated image failed: ${await image.getAttribute('src')}`,
+        timeout: 10000
+      }).toBeTruthy();
+    }
+  });
 
-    test('brand navigation is visible', async ({ page }) => {
-        await expect(page.locator('.brand-lockup').first()).toBeVisible();
-    });
+  test('concept showcase clearly identifies mockups as concepts', async ({ page }) => {
+    await expect(page.locator('#work')).toContainText('AI-generated concepts');
+    await expect(page.locator('.concept-card')).toHaveCount(6);
+  });
 
-    test('all local images load successfully', async ({ page }) => {
-        const images = page.locator('img');
-        const count = await images.count();
+  test('existing portfolio links are preserved', async ({ page }) => {
+    await expect(page.locator('a[href="https://sechurplets-highland-hotel.vercel.app/"]')).toHaveCount(1);
+    await expect(page.locator('a[href="https://the-coffee-shop-project.vercel.app/"]')).toHaveCount(1);
+    await expect(page.locator('#live-work .live-project')).toHaveCount(2);
+  });
 
-        expect(count).toBeGreaterThan(0);
+  test('mobile navigation opens and closes with Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const toggle = page.locator('#mobile-menu-toggle');
+    const nav = page.locator('#primary-navigation');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav).toHaveClass(/is-open/);
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(nav).not.toHaveClass(/is-open/);
+  });
 
-        for (let i = 0; i < count; i++) {
-            const image = images.nth(i);
-            await image.scrollIntoViewIfNeeded();
+  test('mobile layout has no horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  });
 
-            await expect.poll(async () => {
-                return image.evaluate((img) =>
-                    img.complete && img.naturalWidth > 0
-                );
-            }, {
-                message: `Image failed to load: ${await image.getAttribute('src')}`,
-                timeout: 10000
-            }).toBeTruthy();
-        }
-    });
+  test('contact action uses the studio email address', async ({ page }) => {
+    await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute('href', /sechurplets\.studio@outlook\.com/);
+  });
 
-    test('hero slider advances to the next slide', async ({ page }) => {
-        await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.reload();
-
-        await page.locator('[data-slide="0"]').click();
-        await page.locator('#hero-next').click();
-
-        await expect(page.locator('#hero-current')).toHaveText('02');
-        await expect(page.locator('#hero-eyebrow')).toContainText('PEOPLE FIRST');
-    });
-
-    test('hero preview buttons select the corresponding slide', async ({ page }) => {
-        await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.reload();
-
-        await page.locator('[data-slide="2"]').click();
-
-        await expect(page.locator('#hero-current')).toHaveText('03');
-        await expect(page.locator('#hero-eyebrow')).toContainText('CUSTOM SOFTWARE');
-    });
-
-    test('portfolio projects are displayed', async ({ page }) => {
-        await expect(page.locator('.project-card')).toHaveCount(2);
-    });
-
-    test('footer displays current year', async ({ page }) => {
-        await expect(page.locator('#copyright-year')).toHaveText(
-            String(new Date().getFullYear())
-        );
-    });
-
-    test('mobile navigation opens and closes', async ({ page, isMobile }) => {
-        test.skip(!isMobile, 'Mobile-specific test');
-
-        const toggle = page.locator('#mobile-menu-toggle');
-        const navigation = page.locator('#primary-navigation');
-
-        await toggle.click();
-
-        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-        await expect(navigation).toHaveClass(/is-open/);
-
-        await page.keyboard.press('Escape');
-
-        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-        await expect(navigation).not.toHaveClass(/is-open/);
-    });
-
-    test('page has no horizontal overflow on mobile', async ({ page, isMobile }) => {
-        test.skip(!isMobile, 'Mobile-specific test');
-
-        const dimensions = await page.evaluate(() => ({
-            viewport: document.documentElement.clientWidth,
-            document: document.documentElement.scrollWidth
-        }));
-
-        expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
-    });
-
+  test('footer displays current year', async ({ page }) => {
+    await expect(page.locator('#copyright-year')).toHaveText(String(new Date().getFullYear()));
+  });
 });
