@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sechurplets Studio — Cinematic Ident v14 (wordmark intro)</title>
+<title>Sechurplets Studio — Logo Intro</title>
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;min-width:100%;min-height:100%;margin:0;overflow:hidden}
@@ -264,6 +264,93 @@ function render(T){
 
 }
 
+
+/* ================= LOGO-ONLY INTRO =================
+   Starts on the already assembled official S emblem.
+   The opening wordmark/assembly/spin sequence is bypassed.
+   Only the emblem's glow gently settles before the intro completes.
+*/
+const LOGO_SETTLE = 4.2;
+
+function renderLogoOnly(t){
+  const p = clamp(t / LOGO_SETTLE);
+  // A visible opening bloom gently breathes, then eases completely to the
+  // approved clean, settled logo frame.
+  const settle = easeIO(p);
+  const pulse = 0.88 + 0.12 * Math.sin(t * 3.1);
+  const glow = (1 - settle) * pulse;
+
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = COL.bg;
+  ctx.fillRect(0,0,W,H);
+
+  const bg = ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.72);
+  bg.addColorStop(0,'rgba(18,44,80,.55)');
+  bg.addColorStop(1,'rgba(2,6,14,.85)');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,W,H);
+
+  // Quiet, stationary star field.
+  for (const d of dust){
+    const x = d.x * W, y = d.y * H;
+    const a = (0.16 + 0.42*d.z) * (0.88 + 0.12*Math.sin(t*1.7+d.v*8));
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(170,220,255,${a})`;
+    ctx.arc(x,y,Math.max(.45,d.s*d.z*.48)*dpr,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // Match the centered emblem scale and position in the supplied reference.
+  const scale = Math.min(W,H)*(W>H?.74:.78)/1254;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.translate(W/2,H/2);
+  ctx.scale(scale,scale);
+  ctx.translate(-627,-627);
+
+  // Broad colored bloom behind the mark, strongest on the opening frame.
+  if (glow > 0.001){
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const bloomAlpha = 0.52 * glow;
+    let bloom = ctx.createRadialGradient(627,627,35,627,627,500);
+    bloom.addColorStop(0,`rgba(0,225,255,${bloomAlpha*.55})`);
+    bloom.addColorStop(.48,`rgba(0,145,255,${bloomAlpha*.24})`);
+    bloom.addColorStop(1,'rgba(0,100,255,0)');
+    ctx.fillStyle = bloom;
+    ctx.fillRect(70,70,1114,1114);
+
+    bloom = ctx.createRadialGradient(700,650,15,700,650,330);
+    bloom.addColorStop(0,`rgba(255,91,112,${bloomAlpha*.42})`);
+    bloom.addColorStop(.55,`rgba(255,91,112,${bloomAlpha*.15})`);
+    bloom.addColorStop(1,'rgba(255,91,112,0)');
+    ctx.fillStyle = bloom;
+    ctx.fillRect(250,250,800,800);
+
+    // Tight luminous edge around the existing vector paths.
+    ctx.shadowBlur = (46 + 18*pulse) * glow / Math.max(scale,.01);
+    for (const id of ['A','C','B']){
+      ctx.shadowColor = id === 'B'
+        ? `rgba(255,105,120,${glow})`
+        : `rgba(0,238,255,${glow})`;
+      ctx.fillStyle = fillFor(id);
+      ctx.fill(P[id]);
+    }
+    ctx.restore();
+  }
+
+  // The official mark remains unchanged and perfectly still throughout.
+  for (const id of ['A','C','B']){
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = fillFor(id);
+    ctx.fill(P[id]);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+}
+
 let raf, cur = 0;
 let completionSent = false;
 
@@ -283,14 +370,21 @@ function play(){
   cancelAnimationFrame(raf);
   const start = performance.now();
   (function loop(now){
-    cur = Math.min((now-start)/1000, DURATION); render(cur);
-    if (cur < DURATION) raf = requestAnimationFrame(loop);
+    cur = Math.min((now-start)/1000, LOGO_SETTLE);
+    renderLogoOnly(cur);
+    if (cur < LOGO_SETTLE) raf = requestAnimationFrame(loop);
     else { completeIntro(); }
   })(start);
 }
-addEventListener('resize', () => { resize(); render(cur); });
+addEventListener('resize', () => { resize(); renderLogoOnly(cur); });
 resize();
-const go = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(DURATION); completeIntro(); } else play(); };
+const go = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cur = LOGO_SETTLE;
+    renderLogoOnly(LOGO_SETTLE);
+    completeIntro();
+  } else play();
+};
 assetsReady.then(go, go);
 </script>
 </body></html>
