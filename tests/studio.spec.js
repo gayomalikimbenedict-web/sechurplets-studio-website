@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Sechurplets Studio website', () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
   });
 
   test('homepage loads with the approved studio title and hero', async ({ page }) => {
@@ -65,8 +65,16 @@ test.describe('Sechurplets Studio website', () => {
     expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
   });
 
-  test('contact action uses the studio email address', async ({ page }) => {
-    await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute('href', /sechurplets\.studio@outlook\.com/);
+  test('contact form contains the required fields and security verification', async ({ page }) => {
+    const form = page.locator('#contact-form');
+
+    await expect(form).toBeVisible();
+    await expect(form.locator('#contact-full-name')).toBeVisible();
+    await expect(form.locator('#contact-email')).toBeVisible();
+    await expect(form.locator('#contact-message')).toBeVisible();
+    await expect(form.locator('.cf-turnstile')).toBeAttached();
+    await expect(form.locator('#contact-submit')).toBeVisible();
+    await expect(form.locator('#contact-form-status')).toBeAttached();
   });
 
   test('footer displays current year', async ({ page }) => {

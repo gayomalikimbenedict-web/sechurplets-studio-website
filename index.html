@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/generated/01-homepage-hero.webp">
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="js/script.js" defer></script>
 </head>
 <body id="top">
@@ -139,7 +140,56 @@
 
     <section class="ecosystem section-pad"><div class="shell ecosystem-grid"><img src="images/generated/28-connected-digital-ecosystem.webp" alt="Connected digital ecosystem concept" loading="lazy"><div><p class="eyebrow">07 / CONNECTED THINKING</p><h2>One studio.<br><span>Many useful possibilities.</span></h2><p>Web experiences, business systems, digital products and automation can work together. We look at the bigger picture while keeping each solution practical and manageable.</p><a class="underlink" href="#contact">Explore a project together <span>↗</span></a></div></div></section>
 
-    <section class="contact section-pad" id="contact"><div class="shell contact-panel"><img src="images/generated/29-contact-project-inquiry.webp" alt="A calm digital workspace ready for a project conversation" loading="lazy"><div class="contact-overlay"></div><div class="contact-content"><p class="eyebrow">08 / START A CONVERSATION</p><h2>Have something<br><span>worth building?</span></h2><p>Tell us what you're trying to create, improve or automate. Let's explore a practical way forward.</p><a class="button button-coral" href="mailto:sechurplets.studio@outlook.com?subject=Project%20Inquiry%20%E2%80%94%20Sechurplets%20Studio">Book a discovery call <span>↗</span></a><small>Contact email should be confirmed before production launch.</small></div></div></section>
+    <section class="contact section-pad" id="contact">
+      <div class="shell contact-panel">
+        <img src="images/generated/29-contact-project-inquiry.webp"
+             alt="A calm digital workspace ready for a project conversation"
+             loading="lazy">
+        <div class="contact-overlay"></div>
+
+        <div class="contact-content">
+          <p class="eyebrow">08 / START A CONVERSATION</p>
+          <h2>Have something<br><span>worth building?</span></h2>
+          <p>Tell us what you're trying to create, improve or automate. Let's explore a practical way forward.</p>
+
+          <form class="contact-form" id="contact-form" data-api-base="" novalidate>
+            <div class="form-field">
+              <label for="contact-full-name">Full name</label>
+              <input id="contact-full-name" name="full_name" type="text"
+                     autocomplete="name" minlength="2" maxlength="100"
+                     required>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Email address</label>
+              <input id="contact-email" name="email" type="email"
+                     autocomplete="email" maxlength="254" required>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">How can we help?</label>
+              <textarea id="contact-message" name="message"
+                        minlength="10" maxlength="5000"
+                        rows="5" required></textarea>
+            </div>
+
+            <div class="cf-turnstile"
+                 data-sitekey="0x4AAAAAAGaxklaLNNQTi7qL"
+                 data-callback="onContactTurnstileSuccess"
+                 data-expired-callback="onContactTurnstileExpired"
+                 data-error-callback="onContactTurnstileExpired">
+            </div>
+
+            <button class="button button-coral" type="submit" id="contact-submit">
+              Send inquiry <span aria-hidden="true">&#8599;</span>
+            </button>
+
+            <p class="contact-form-status" id="contact-form-status"
+               role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="shell footer-top"><a class="brand-lockup" href="#top"><img class="brand-symbol" src="images/brand-assets/sechurplets-studio-official-logo.png" alt="" aria-hidden="true"><span class="brand-wordmark"><strong>Sechurplets</strong><small>STUDIO</small></span></a><p>Set your plates.<br><span>Shape what's next.</span></p><div class="footer-links"><a href="#about">Studio</a><a href="#services">Capabilities</a><a href="#work">Concepts</a><a href="#contact">Contact</a></div></div><div class="shell footer-bottom"><span>© <span id="copyright-year"></span> Sechurplets Studio. All rights reserved.</span><span>Independent digital solutions studio</span><a href="#top">Back to top ↑</a></div></footer>
