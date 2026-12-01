@@ -36,3 +36,7 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local Python backend
+.venv/
+backend/data/
