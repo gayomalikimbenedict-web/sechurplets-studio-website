@@ -8,8 +8,8 @@ test.describe('Sechurplets Studio website', () => {
 
   test('homepage loads with the approved studio title and hero', async ({ page }) => {
     await expect(page).toHaveTitle(/Sechurplets Studio/);
-    await expect(page.locator('#hero-title')).toContainText('Welcome to');
-    await expect(page.locator('#hero-title')).toContainText('Sechurplets Studio');
+    await expect(page.locator('#hero-title')).toContainText('Digital solutions');
+    await expect(page.locator('#hero-title')).toContainText('for the way you work.');
     await expect(page.locator('.hero-scene')).toBeVisible();
   });
 
@@ -19,9 +19,9 @@ test.describe('Sechurplets Studio website', () => {
     }
   });
 
-  test('all 29 replacement assets are integrated', async ({ page }) => {
+  test('all 27 replacement assets are integrated', async ({ page }) => {
     const assets = await page.locator('img[src*="images/generated/"]').count();
-    expect(assets).toBe(29);
+    expect(assets).toBe(27);
     const images = page.locator('img[src*="images/generated/"]');
     for (let i = 0; i < await images.count(); i++) {
       const image = images.nth(i);

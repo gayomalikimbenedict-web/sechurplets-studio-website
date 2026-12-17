@@ -26,29 +26,93 @@ document.addEventListener('DOMContentLoaded', () => {
   // Mobile navigation with Escape, outside-click and link-close support.
   const toggle = document.getElementById('mobile-menu-toggle');
   const nav = document.getElementById('primary-navigation');
-  const setMenu = open => {
+  const menuLinks = nav ? Array.from(nav.querySelectorAll('a')) : [];
+  const menuIsOpen = () => toggle?.getAttribute('aria-expanded') === 'true';
+  const setMenu = (open, { restoreFocus = false } = {}) => {
     if (!toggle || !nav) return;
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     document.body.classList.toggle('menu-open', open);
+    if (open) menuLinks[0]?.focus();
+    else if (restoreFocus) toggle.focus();
   };
-  toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
-  document.addEventListener('click', event => {
-    if (nav?.classList.contains('is-open') && !nav.contains(event.target) && !toggle?.contains(event.target)) setMenu(false);
+  toggle?.addEventListener('click', () => setMenu(!menuIsOpen()));
+  menuLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', event => {
+    if (!menuIsOpen()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenu(false, { restoreFocus: true });
+      return;
+    }
+    if (event.key === 'Tab' && menuLinks.length) {
+      const first = menuLinks[0];
+      const last = menuLinks[menuLinks.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
   });
-  window.matchMedia('(min-width: 901px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+  document.addEventListener('click', event => {
+    if (menuIsOpen() && !nav?.contains(event.target) && !toggle?.contains(event.target)) setMenu(false);
+  });
+  const desktopQuery = window.matchMedia('(min-width: 1001px)');
+  const closeOnDesktop = event => { if (event.matches) setMenu(false); };
+  if (typeof desktopQuery.addEventListener === 'function') desktopQuery.addEventListener('change', closeOnDesktop);
+  else if (typeof desktopQuery.addListener === 'function') desktopQuery.addListener(closeOnDesktop);
 
-  // Subtle reveal motion; content remains visible when reduced motion is requested.
+  // Progressive enhancement: reveal content is visible unless an observer is
+  // available and successfully observes that specific element.
   const revealItems = document.querySelectorAll('.capability-card, .solution-row, .concept-card, .process-grid article, .intro-grid > *, .section-head');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    revealItems.forEach(item => item.classList.add('reveal'));
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-    }), { threshold: 0.12 });
-    revealItems.forEach(item => observer.observe(item));
+  const revealImmediately = item => {
+    item.classList.add('reveal', 'is-visible');
+    item.classList.remove('reveal-pending');
+  };
+  const revealAllImmediately = () => revealItems.forEach(revealImmediately);
+  let revealObserver = null;
+  let reducedMotion = true;
+
+  try {
+    reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (_) {
+    // If motion preference detection fails, keep the content visible.
+  }
+
+  if (!reducedMotion && typeof window.IntersectionObserver === 'function') {
+    try {
+      revealObserver = new IntersectionObserver(entries => {
+        try {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              revealImmediately(entry.target);
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        } catch (_) {
+          // A callback failure must not leave any content hidden.
+          revealAllImmediately();
+          try { revealObserver.disconnect(); } catch (_) {}
+        }
+      }, { threshold: 0.12 });
+
+      revealItems.forEach(item => {
+        try {
+          revealObserver.observe(item);
+          item.classList.add('reveal', 'reveal-pending');
+        } catch (_) {
+          // Keep an element visible when its individual observation fails.
+          revealImmediately(item);
+        }
+      });
+    } catch (_) {
+      // Constructor or setup failure falls back to visible content.
+      revealAllImmediately();
+      try { revealObserver?.disconnect(); } catch (_) {}
+      revealObserver = null;
+    }
   }
 
   // Contact form submission with Cloudflare Turnstile verification.
