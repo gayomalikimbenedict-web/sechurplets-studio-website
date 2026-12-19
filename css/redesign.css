@@ -1,4 +1,4 @@
-/* Sechurplets Studio — approved editorial/futuristic redesign layer.
+/* Sechurplets Studio - approved editorial/futuristic redesign layer.
    Keeps the existing brand tokens, static architecture and contact integration. */
 :root {
   --ink: #0A1128;
@@ -330,4 +330,149 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal, .reveal.reveal-pending { opacity: 1; transform: none; }
+}
+/* Editorial image rhythm: vary the scale and reading order by section. */
+.intro-grid { align-items: start; }
+.intro-grid > div { max-width: 610px; }
+.intro-image { margin-top: 18px; }
+.intro-image img { height: clamp(300px, 33vw, 430px); object-fit: cover; }
+
+.capability-grid { align-items: stretch; gap: 20px; }
+.capability-card { height: clamp(310px, 28vw, 390px); }
+.capability-card.wide-card { grid-column: span 7; }
+.capability-card:nth-child(2) { grid-column: span 5; }
+.capability-card:nth-child(n+3) { grid-column: span 4; height: clamp(285px, 24vw, 340px); }
+.capability-card > img { object-position: center; }
+.capability-card:nth-child(2) > img { object-position: center 45%; }
+.capability-card:nth-child(n+3) .capability-overlay { left: 21px; right: 21px; bottom: 21px; }
+
+.solution-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; }
+.solution-row {
+  min-width: 0; grid-template-columns: 38px minmax(0, 1fr) 44px; gap: 12px 18px;
+  align-content: start; padding: 22px 0 28px; border-bottom: 1px solid rgba(255,255,255,.18);
+}
+.solution-row img { grid-column: 1 / -1; grid-row: 1; width: 100%; height: clamp(170px, 18vw, 240px); object-fit: cover; }
+.solution-number { grid-column: 1; grid-row: 2; align-self: start; }
+.solution-copy { grid-column: 2; grid-row: 2; }
+.solution-row > a { grid-column: 3; grid-row: 2; align-self: start; }
+.solution-copy .eyebrow { margin-top: 1px; }
+
+.live-work-grid { align-items: start; gap: clamp(18px, 3vw, 38px); }
+.live-project { overflow: hidden; }
+.live-project:first-child { margin-top: 42px; }
+.live-project > a img { height: clamp(280px, 32vw, 440px); }
+.live-project:nth-child(2) > a img { height: clamp(230px, 25vw, 350px); }
+.live-project > div { padding: 24px 3px 10px; }
+.live-project:first-child > div { padding-inline: 3px; }
+.live-project h3 { font-size: clamp(22px, 2.3vw, 29px); }
+
+.concept-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+.concept-card { grid-column: span 4; min-height: clamp(230px, 24vw, 330px); }
+.concept-card.concept-large { grid-column: span 7; grid-row: span 2; min-height: clamp(440px, 49vw, 650px); }
+.concept-card:nth-child(2) { grid-column: span 5; }
+.concept-card:nth-child(3) { grid-column: span 5; }
+.concept-card:nth-child(n+4) { grid-column: span 4; min-height: clamp(210px, 21vw, 280px); }
+
+.products-panel { align-items: stretch; }
+.product-visual { min-height: 500px; }
+.product-types { margin-top: 12px; }
+.product-types article { align-self: start; border-top: 1px solid #C9CBD2; padding: 16px 0 12px; }
+.product-types img { height: clamp(150px, 16vw, 210px); object-fit: cover; }
+
+.process-grid { align-items: start; }
+.process-grid article:first-child { grid-column: span 2; }
+.process-grid article:first-child img { height: clamp(210px, 25vw, 330px); }
+.process-grid article:not(:first-child) img { height: clamp(130px, 14vw, 180px); }
+.process-grid article > span { display: block; margin-top: 16px; }
+
+.contact-panel { min-height: 0; }
+.contact-content { width: min(100%, 760px); }
+
+@media (max-width: 1000px) {
+  .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capability-card.wide-card { grid-column: span 2; }
+  .capability-card:nth-child(2), .capability-card:nth-child(n+3) { grid-column: span 1; }
+  .solution-list { column-gap: 22px; }
+  .solution-row { grid-template-columns: 32px minmax(0, 1fr) 42px; gap: 12px; }
+  .concept-card.concept-large { min-height: 470px; }
+}
+
+@media (max-width: 640px) {
+  .intro-image { margin-top: 0; }
+  .intro-image img { height: 245px; }
+  .capability-grid { gap: 12px; }
+  .capability-card.wide-card, .capability-card:nth-child(2), .capability-card:nth-child(n+3) { grid-column: auto; height: 320px; }
+  .solution-list { grid-template-columns: 1fr; }
+  .solution-row { grid-template-columns: 34px minmax(0, 1fr) 42px; padding-block: 18px 24px; }
+  .solution-row img { height: 190px; }
+  .live-project:first-child { margin-top: 0; }
+  .live-project > a img, .live-project:nth-child(2) > a img { height: 230px; }
+  .live-project > div, .live-project:first-child > div { padding: 18px 0 8px; }
+  .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .concept-card, .concept-card:nth-child(n+4), .concept-card.concept-large, .concept-card:nth-child(2), .concept-card:nth-child(3) { grid-column: auto; grid-row: auto; min-height: 190px; }
+  .concept-card.concept-large { grid-column: 1 / -1; min-height: 250px; }
+  .product-visual { min-height: 270px; }
+  .product-types article { padding-block: 12px; }
+  .product-types img { height: 92px; }
+  .process-grid article:first-child { grid-column: span 2; }
+  .process-grid article:first-child img { height: 180px; }
+}
+
+@media (max-width: 360px) {
+  .process-grid article:first-child { grid-column: auto; }
+}
+
+/* Final responsive corrections for the approved visual audit. */
+.capabilities .section-head h2 span,
+.process .section-head h2 span { color: #A94F3D; }
+.product-types p { color: #626674; }
+.capability-overlay p { padding-right: 50px; }
+.capability-overlay > a,
+.solution-row > a { width: 44px; height: 44px; }
+
+/* Keep each desktop row composed and avoid a lone final capability tile. */
+.capability-card:nth-child(3),
+.capability-card:nth-child(4) { grid-column: span 6; }
+.capability-card:nth-child(5) { grid-column: span 5; }
+.capability-card:nth-child(6) { grid-column: span 7; }
+
+@media (max-width: 1000px) {
+  .capability-card.wide-card { grid-column: span 2; }
+  .capability-card:nth-child(2),
+  .capability-card:nth-child(3),
+  .capability-card:nth-child(4),
+  .capability-card:nth-child(5) { grid-column: span 1; }
+  .capability-card:nth-child(6) {
+    grid-column: 1 / -1; width: calc(50% - 10px); justify-self: center;
+  }
+  .solution-row { grid-template-columns: 32px minmax(0, 1fr) 44px; }
+}
+
+@media (max-width: 640px) {
+  .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capability-card.wide-card,
+  .capability-card:nth-child(2),
+  .capability-card:nth-child(3),
+  .capability-card:nth-child(4),
+  .capability-card:nth-child(5) { grid-column: span 1; height: 320px; }
+  .capability-card.wide-card { grid-column: 1 / -1; }
+  .solution-row { grid-template-columns: 34px minmax(0, 1fr) 44px; }
+  .solution-row > a { width: 44px; height: 44px; }
+
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process-grid article:first-child,
+  .process-grid article:last-child { grid-column: 1 / -1; }
+  .process-grid article:last-child img { height: clamp(132px, 36vw, 190px); }
+}
+
+@media (max-width: 440px) {
+  .capability-grid { grid-template-columns: 1fr; gap: 14px; }
+  .capability-card.wide-card,
+  .capability-card:nth-child(2),
+  .capability-card:nth-child(3),
+  .capability-card:nth-child(4),
+  .capability-card:nth-child(5),
+  .capability-card:nth-child(6) {
+    grid-column: auto; width: 100%; height: auto; min-height: clamp(320px, 88vw, 360px);
+  }
 }
